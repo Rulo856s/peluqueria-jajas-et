@@ -1,0 +1,33 @@
+/* Hoja de estilos propia de la aplicación (RF7). Se aplica en todas las vistas. */
+
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #faf6f9;
+}
+
+.titulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a2c4d;
+}
+
+.subtitulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b4a6e;
+}
+
+.button {
+    -fx-background-color: #8e5a92;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+
+.button:hover {
+    -fx-background-color: #74467a;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e8d9ea;
+}
+
+/* TODO(EA2): estilos de tu requisito de interfaz sorteado (por ejemplo, filas según el estado). */

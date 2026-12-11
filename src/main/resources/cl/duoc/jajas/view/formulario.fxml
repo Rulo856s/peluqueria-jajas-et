@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.jajas.controller.FormularioController"
+      stylesheets="@estilos.css"
+      spacing="10" prefWidth="420">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Datos de la cita" styleClass="titulo"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Código (CT-NNNN)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Cliente" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbCliente" promptText="Seleccione o registre uno nuevo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Estilista" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEstilista" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Fecha (AAAA-MM-DD)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtFecha" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Duración (minutos)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDuracion" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Cliente nuevo (solo si no está en la lista)" styleClass="subtitulo"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Nombre completo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNuevoNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Teléfono (9 dígitos)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNuevoTelefono" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Correo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNuevoCorreo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Datos del corte" styleClass="subtitulo"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Estilo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstilo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Largo a cortar (cm)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtLargo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label text="Datos de la coloración" styleClass="subtitulo"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Técnica" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTecnica" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Tinte (ml)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMl" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label text="Datos del tratamiento" styleClass="subtitulo"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Producto" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbProducto" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Sesiones" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSesiones" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <HBox spacing="8">
+        <Button text="Guardar" defaultButton="true" prefWidth="110" onAction="#onGuardar"/>
+        <Button text="Cancelar" onAction="#onCancelar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true"/>
+</VBox>
